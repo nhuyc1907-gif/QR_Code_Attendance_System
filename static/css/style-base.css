@@ -1,0 +1,198 @@
+/* Toàn bộ trang */
+body {
+    width: 1200px;
+    margin: 0 auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+/* Tiêu đề chính */
+h2 {
+    text-align: center;
+    background-color: #007bff;
+    color: white;
+    margin: 0;
+    padding: 25px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+/* Bố cục chính: Chia hai cột (Menu trái | Nội dung phải) */
+.container {
+    display: flex;
+    margin-top: 25px;
+    gap: 25px;
+}
+
+/* Khối Menu dọc bên trái */
+.sidebar {
+    width: 25%;
+    background-color: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu li {
+    margin-bottom: 12px;
+}
+
+.menu li a {
+    display: block;
+    padding: 15px 20px;
+    background-color: #e9ecef;
+    color: #495057;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+/* Hiệu ứng khi di chuột vào menu hoặc khi menu đang active */
+.menu li a:hover, .menu li.active a {
+    background-color: #007bff;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+}
+
+/* Khối hiển thị nội dung bên phải */
+.content {
+    width: 75%;
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    min-height: 350px;
+}
+
+.content-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #eee;
+    color: #495057;
+}
+
+/* Lưới hiển thị các ô thống kê (Dashboard Cards) */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* Định dạng từng ô thống kê */
+.card {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 5px solid #6c757d; /* Viền màu bên cạnh */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Tô màu sắc riêng biệt cho từng loại số liệu theo sơ đồ */
+.card.today {
+    border-left-color: #17a2b8;
+    background-color: #f0fbfc;
+}
+
+/* Xanh dương nhạt */
+.card.total {
+    border-left-color: #4e73df;
+    background-color: #f4f6fd;
+}
+
+/* Xanh biển */
+.card.present {
+    border-left-color: #28a745;
+    background-color: #f1faf2;
+}
+
+/* Xanh lá */
+.card.absent {
+    border-left-color: #dc3545;
+    background-color: #fdf3f4;
+}
+
+/* Đỏ */
+
+.card-label {
+    font-size: 16px;
+    font-weight: 600;
+    color: #5a5c69;
+}
+
+.card-value {
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Chân trang */
+.footer {
+    margin-top: 40px;
+    padding: 20px 0;
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+    border-top: 1px solid #ddd;
+}
+
+
+#reader {
+    width: 500px;
+    margin: auto;
+}
+
+/* ===== Thanh điều hướng (Breadcrumbs) ===== */
+.navigation-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Định dạng link Trang chủ */
+.back-home-link {
+    color: #007bff;
+    text-decoration: none; /* Tắt gạch chân mặc định */
+    transition: color 0.2s ease, transform 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Hiệu ứng khi di chuột vào chữ TRANG CHỦ */
+.back-home-link:hover {
+    color: #0056b3;
+    text-decoration: underline; /* Chỉ gạch chân khi hover để tạo trải nghiệm tốt */
+    transform: translateX(-2px); /* Nhích nhẹ sang trái tạo cảm giác "quay lại" */
+}
+
+/* Dấu gạch chéo phân cách */
+.divider {
+    color: #6c757d;
+}
+
+/* Chữ hiển thị vị trí hiện tại */
+.current-page {
+    color: #6c757d;
+}
+
+
+

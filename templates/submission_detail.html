@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/exam_detail.css' %}">
+
+<div class="navigation-header">
+    <a href="{% url 'home' %}" class="back-home-link">TRANG CHỦ</a>
+    <span class="divider">/</span>
+    <a href="{% url 'homeworks' %}" class="back-home-link">DANH SÁCH BÀI TẬP</a>
+    <span class="divider">/</span>
+    <span class="current-page">Chi Tiết Bài Làm</span>
+</div>
+
+<div class="header-box">
+    <h2 class="page-title">Chi Tiết Bài Làm</h2>
+    <div class="score-badge-wrapper">
+        <span>Điểm số:</span>
+        <span class="score-value">{{ submission.score }}</span>
+    </div>
+</div>
+
+<div class="questions-wrapper">
+    {% for q in questions %}
+    <div class="question-card {% if q.is_correct %}correct-border{% else %}incorrect-border{% endif %}">
+
+        <div class="question-header">
+            <span class="question-number">Câu {{ q.question_no }}</span>
+            {% if q.is_correct %}
+            <span class="status-badge status-correct">Đúng</span>
+            {% else %}
+            <span class="status-badge status-incorrect">Sai</span>
+            {% endif %}
+        </div>
+
+        <p class="question-text">{{ q.question }}</p>
+
+        <ul class="options-list">
+            <li class="{% if q.student_answer == 'A' %}selected-option{% endif %}">
+                <span class="option-prefix">A.</span> {{ q.A }}
+            </li>
+            <li class="{% if q.student_answer == 'B' %}selected-option{% endif %}">
+                <span class="option-prefix">B.</span> {{ q.B }}
+            </li>
+            <li class="{% if q.student_answer == 'C' %}selected-option{% endif %}">
+                <span class="option-prefix">C.</span> {{ q.C }}
+            </li>
+            <li class="{% if q.student_answer == 'D' %}selected-option{% endif %}">
+                <span class="option-prefix">D.</span> {{ q.D }}
+            </li>
+        </ul>
+
+        <div class="result-details">
+            <div class="student-choice">
+                Bạn chọn: <strong class="choice-value">{{ q.student_answer }}</strong>
+            </div>
+            {% if not q.is_correct %}
+            <div class="correct-choice">
+                Đáp án đúng: <strong class="correct-value">{{ q.answer }}</strong>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="action-footer">
+    <a href="{% url 'profile' %}" class="btn-back">
+        Quay lại xem chi tiết
+    </a>
+</div>
+{% endblock %}

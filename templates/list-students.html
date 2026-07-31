@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/students.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="navigation-header">
+    <a href="{% url 'home' %}" class="back-home-link">TRANG CHỦ</a>
+    <span class="divider">/</span>
+    <span class="current-page">Danh Sách Sinh Viên</span>
+</div>
+
+<h2>Danh sách sinh viên</h2>
+
+<div class="table-toolbar">
+    <form method="GET" class="filter-form">
+        <input
+                type="text"
+                name="search"
+                class="search-input"
+                placeholder="Tìm MSSV hoặc họ tên..."
+                value="{{ search }}">
+
+        <select name="class_code" class="class-select">
+            <option value="">Tất cả lớp</option>
+            {% for c in classes %}
+            <option value="{{ c.class_code }}" {% if selected_class == c.class_code %}selected{% endif %}>
+                {{ c.class_code }} - {{ c.subject }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="btn btn-filter">Lọc</button>
+
+    </form>
+
+    <div class="action-buttons">
+        <a href="{% url 'import-students' %}" class="btn btn-import">
+            Import Excel
+        </a>
+        <a href="{% url 'add-student' %}" class="btn btn-add">
+            Thêm sinh viên
+        </a>
+    </div>
+</div>
+
+<div class="table-container">
+    <table class="student-table">
+        <thead>
+        <tr>
+            <th style="width:80px;">STT</th>
+            <th style="width:150px;">MSSV</th>
+            <th>Họ tên</th>
+            <th style="width:150px;text-align:center;">Lớp</th>
+            <th style="width:180px;text-align:center;">Số lần điểm danh</th>
+            <th style="width:160px;text-align:center;">Hành động</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for student in students %}
+        <tr>
+            <td style="text-align: center;" class="text-muted">{{ forloop.counter }}</td>
+            <td><strong>{{ student.student_id }}</strong></td>
+            <td><span class="student-name-text">{{ student.name }}</span></td>
+            <td style="text-align:center;">
+                {{ student.class_name }}
+            </td>
+            <td style="text-align: center;">
+                    <span class="badge {% if student.attendance_count > 0 %}badge-success{% else %}badge-empty{% endif %}">
+                        {{ student.attendance_count }} lần
+                    </span>
+            </td>
+            <td style="text-align: center;">
+                <div class="table-actions">
+                    <a href="{% url 'edit-student' student.student_id %}" class="action-link link-edit">Sửa</a>
+                    <span class="action-divider">|</span>
+                    <a href="{% url 'delete-student' student.student_id %}" class="action-link link-delete"
+                       onclick="return confirm('Bạn có chắc chắn muốn xóa sinh viên này?')" title="Xóa">Xóa</a>
+                </div>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="empty-table-message">
+                🚫 Chưa có sinh viên nào khớp với điều kiện tìm kiếm.
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="footer">
+    © 2026 Hệ thống quản lý điểm danh QR chuyên nghiệp
+</div>
+
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- Nhúng file CSS hồ sơ sinh viên riêng biệt -->
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+
+<!-- Thanh điều hướng (Breadcrumbs) -->
+<div class="navigation-header">
+    <a href="{% url 'home' %}" class="back-home-link">TRANG CHỦ</a>
+    <span class="divider">/</span>
+    <a href="{% url 'homeworks' %}" class="back-home-link">DANH SÁCH BÀI TẬP</a>
+    <span class="divider">/</span>
+    <span class="current-page">Hồ Sơ Sinh Viên</span>
+</div>
+
+<!-- Khung thông tin cá nhân dạng hộp trắng phẳng đẹp -->
+<div class="header-box">
+    <div class="profile-header-info">
+        <div class="avatar-large">
+            {{ student.name|slice:":1" }}
+        </div>
+        <div class="profile-meta">
+            <h2 class="page-title">{{ student.name }}</h2>
+            <span class="student-id-badge">MSSV: {{ student.student_id }}</span>
+        </div>
+    </div>
+</div>
+
+<!-- Lịch sử làm bài -->
+<div class="history-section">
+    <h3 class="section-title">Lịch sử làm bài</h3>
+
+    <div class="table-wrapper">
+        <table class="minimal-table">
+            <thead>
+            <tr>
+                <th>Bài tập</th>
+                <th>Điểm số</th>
+                <th class="text-right">Hành động</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for h in history %}
+            <tr>
+                <td class="font-semibold">{{ h.homework_id }}</td>
+                <td><span class="score-text">{{ h.score }}</span></td>
+                <td class="text-right">
+                    <a href="{% url 'submission-detail' h.homework_id %}" class="btn-detail-link">
+                        Xem chi tiết ➔
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" class="empty-row">
+                    Chưa thực hiện bài tập nào.
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="footer">
+    © 2026 Hệ thống quản lý điểm danh QR
+</div>
+{% endblock %}

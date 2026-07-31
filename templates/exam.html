@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/exam.css' %}">
+
+<h2>{{ homework.title }}</h2>
+
+<div class="exam-info">
+    Thời gian làm bài: {{ homework.time_limit }} phút
+</div>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {% for q in questions %}
+    <div class="question-card">
+        <h3 class="question-number">Câu {{ q.question_no }}</h3>
+        <p class="question-text">{{ q.question }}</p>
+
+        <div class="options-group">
+            <label class="option-label">
+                <input type="radio" name="q{{ q.question_no }}" value="A">
+                <span><strong>A.</strong> {{ q.A }}</span>
+            </label>
+
+            <label class="option-label">
+                <input type="radio" name="q{{ q.question_no }}" value="B">
+                <span><strong>B.</strong> {{ q.B }}</span>
+            </label>
+
+            <label class="option-label">
+                <input type="radio" name="q{{ q.question_no }}" value="C">
+                <span><strong>C.</strong> {{ q.C }}</span>
+            </label>
+
+            <label class="option-label">
+                <input type="radio" name="q{{ q.question_no }}" value="D">
+                <span><strong>D.</strong> {{ q.D }}</span>
+            </label>
+        </div>
+    </div>
+    {% endfor %}
+
+    <div class="form-actions">
+        <button type="submit" class="btn-submit">
+            Nộp bài
+        </button>
+    </div>
+</form>
+
+<div class="footer">
+    © 2026 Hệ thống quản lý điểm danh QR
+</div>
+{% endblock %}

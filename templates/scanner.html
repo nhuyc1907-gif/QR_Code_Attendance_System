@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/scanner.css' %}">
+
+{% csrf_token %}
+
+<div class="navigation-header">
+    <a href="{% url 'home' %}" class="back-home-link">TRANG CHỦ</a>
+    <span class="divider">/</span>
+    <span class="current-page">QR Điểm Danh</span>
+</div>
+
+<h2>Hệ thống điểm danh</h2>
+
+<div class="scanner-container">
+    <div class="scanner-title">ĐƯA QR VÀO CAMERA QUÉT</div>
+
+    <div id="reader"></div>
+
+    <div id="result">
+    </div>
+</div>
+
+<div class="footer">
+    © 2026 Hệ thống quản lý điểm danh QR chuyên nghiệp
+</div>
+{% endblock %}

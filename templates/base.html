@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hệ Thống Điểm Danh</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style-base.css' %}">
+    {% block css %}
+
+    {% endblock %}
+</head>
+<body>
+{% block content %}
+
+{% endblock %}
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script src="{% static 'js/scanner.js' %}"></script>
+</body>
+</html>

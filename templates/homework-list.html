@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/homework_library.css' %}">
+
+<div class="navigation-header">
+    <a href="{% url 'home' %}" class="back-home-link">TRANG CHỦ</a>
+    <span class="divider">/</span>
+    <span class="current-page">Danh Sách Bài Tập</span>
+</div>
+
+<div class="header-box">
+    <h2 class="page-title">Danh Sách Bài Tập</h2>
+
+    <div class="student-profile-mini">
+        <div class="avatar">
+            {{ student.name|slice:":1" }}
+        </div>
+        <div class="profile-details">
+            <span class="student-name">{{ student.name }}</span>
+            <a href="{% url 'profile' %}" class="link-profile">Hồ sơ của tôi</a>
+        </div>
+    </div>
+</div>
+
+<div class="library-grid">
+    {% for h in homeworks %}
+    <div class="homework-card">
+        <div>
+            <div class="card-meta">
+                <span class="homework-id">Mã: {{ h.homework_id }}</span>
+                <span class="subject-name">{{ h.subject }}</span>
+            </div>
+            <h3 class="homework-title">{{ h.title }}</h3>
+        </div>
+
+        <div>
+            <div class="homework-duration">
+                Thời gian: {{ h.time_limit }} phút
+            </div>
+            <a href="{% url 'exam' h.homework_id %}" class="btn-start">
+                Làm bài
+            </a>
+        </div>
+    </div>
+    {% empty %}
+    <div class="empty-library">
+        Hiện tại chưa có bài tập nào.
+    </div>
+    {% endfor %}
+</div>
+
+<div class="footer">
+    © 2026 Hệ thống quản lý điểm danh QR
+</div>
+{% endblock %}

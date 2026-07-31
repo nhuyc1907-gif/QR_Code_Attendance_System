@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/result.css' %}">
+
+<h2>Kết quả bài làm</h2>
+
+<div class="result-container">
+    <h3 class="score-display">
+        {{ score }} Điểm
+    </h3>
+
+    <p class="stats-display">
+        Đúng {{ correct }} / {{ total }} câu
+    </p>
+
+    <a href="{% url 'homeworks' %}" class="btn-back">
+        Quay về danh sách bài
+    </a>
+</div>
+
+<div class="footer">
+    © 2026 Hệ thống quản lý điểm danh QR
+</div>
+{% endblock %}

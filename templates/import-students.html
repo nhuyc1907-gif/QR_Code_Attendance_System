@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="navigation-header">
+    <a href="{% url 'home' %}" class="back-home-link">
+        TRANG CHỦ
+    </a>
+
+    <span class="divider">/</span>
+
+    <span class="current-page">
+        Import sinh viên
+    </span>
+</div>
+
+{% if message %}
+<p style="color:green;">
+    {{ message }}
+</p>
+{% endif %}
+
+<h2 class="content-title">
+    Import danh sách sinh viên
+</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    <div class="form-group">
+
+        <label>Chọn file Excel</label>
+
+        <input type="file" name="excel_file" required>
+
+    </div>
+
+    <br>
+
+    <div class="form-group">
+
+        <label>Chọn lớp</label>
+
+        <select name="class_code">
+
+            {% for c in classes %}
+
+            <option value="{{ c.class_code }}">
+
+                {{ c.class_code }}
+                -
+                {{ c.subject }}
+
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+    <br>
+
+    <button type="submit">
+        Import
+    </button>
+
+</form>
+
+{% endblock %}

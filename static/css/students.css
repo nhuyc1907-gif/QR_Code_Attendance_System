@@ -1,0 +1,264 @@
+/* Toàn bộ trang */
+body {
+    width: 1200px;
+    margin: 0 auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+/* Tiêu đề chính */
+h2 {
+    text-align: center;
+    background-color: #007bff;
+    color: white;
+    margin: 0;
+    padding: 25px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+/* ===== Thanh điều hướng (Breadcrumbs) ===== */
+.navigation-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 25px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.back-home-link {
+    color: #007bff;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.back-home-link:hover {
+    color: #0056b3;
+    text-decoration: underline;
+    transform: translateX(-2px);
+}
+
+.divider, .current-page {
+    color: #6c757d;
+}
+
+/* ===== Thanh công cụ chung (Toolbar) ===== */
+.table-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+    margin-bottom: 20px;
+    margin-top: 15px;
+}
+
+/* Form bộ lọc bên trái */
+.filter-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.search-input {
+    width: 260px;
+    padding: 10px 14px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.search-input:focus, .class-select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+.class-select {
+    width: 340px;
+    padding: 10px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: #fff;
+    outline: none;
+}
+
+/* Khối nút thao tác bên phải */
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Base Buttons */
+.btn {
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-filter {
+    background-color: #495057;
+    color: #fff;
+}
+
+.btn-filter:hover {
+    background-color: #343a40;
+}
+
+.btn-import {
+    background-color: #17a2b8;
+    color: white;
+}
+
+.btn-import:hover {
+    background-color: #138496;
+}
+
+.btn-add {
+    background-color: #28a745;
+    color: white;
+}
+
+.btn-add:hover {
+    background-color: #218838;
+}
+
+/* ===== Bảng dữ liệu chuẩn chỉ chỉ chỉ ===== */
+.table-container {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+    overflow: hidden; /* Để bo góc table lọt lòng card */
+}
+
+.student-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.student-table th {
+    background-color: #f8f9fa;
+    color: #495057;
+    font-weight: 600;
+    padding: 16px;
+    border-bottom: 2px solid #dee2e6;
+    font-size: 15px;
+}
+
+.student-table td {
+    padding: 16px;
+    border-bottom: 1px solid #eee;
+    font-size: 15px;
+    vertical-align: middle;
+}
+
+.student-table tbody tr:hover {
+    background-color: #f8fba32; /* Màu xanh nước biển cực nhẹ khi rà chuột */
+    background-color: #f4f9ff;
+}
+
+/* Text styles nhỏ */
+.text-muted {
+    color: #6c757d;
+}
+
+.student-name-text {
+    color: #212529;
+    font-weight: 500;
+}
+
+/* ===== Nhãn số lần điểm danh (Badges) ===== */
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.badge-success {
+    background-color: #e2f0d9;
+    color: #385723;
+}
+
+.badge-empty {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* ===== Khu vực hành động (Sửa / Xóa) ===== */
+.table-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.action-link {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
+
+.link-edit {
+    color: #007bff;
+}
+
+.link-edit:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+.link-delete {
+    color: #dc3545;
+}
+
+.link-delete:hover {
+    color: #bd2130;
+    text-decoration: underline;
+}
+
+.action-divider {
+    color: #dee2e6;
+    user-select: none;
+}
+
+/* Phản hồi danh sách trống */
+.empty-table-message {
+    padding: 40px !important;
+    color: #6c757d;
+    font-style: italic;
+}
+
+/* Chân trang */
+.footer {
+    margin-top: 40px;
+    padding: 20px 0;
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+    border-top: 1px solid #ddd;
+}

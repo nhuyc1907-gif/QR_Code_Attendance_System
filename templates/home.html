@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Hệ thống điểm danh</h2>
+
+<div class="container">
+    <!-- Cột bên trái: Menu chức năng -->
+    <div class="sidebar">
+        <ul class="menu">
+            <li><a href="{% url 'scanner' %}">Điểm danh QR</a></li>
+            <li><a href="{% url 'list-students' %}">Danh sách sinh viên</a></li>
+            <li><a href="{% url 'history' %}">Lịch sử điểm danh</a></li>
+            <li class="active"><a href="#">Thống kê tổng quan</a></li>
+        </ul>
+    </div>
+
+    <!-- Cột bên phải: Nội dung hiển thị số liệu -->
+    <div class="content">
+        <div class="content-title">Số liệu thống kê hôm nay</div>
+
+        <div class="dashboard-grid">
+            <!-- Ô: Điểm danh hôm nay -->
+            <div class="card today">
+                <span class="card-label">Điểm danh hôm nay</span>
+                <span class="card-value">{{ total_attendance }}</span>
+            </div>
+
+            <!-- Ô: Tổng số sinh viên -->
+            <div class="card total">
+                <span class="card-label">Tổng số sinh viên</span>
+                <span class="card-value">{{ total_students }}</span>
+            </div>
+
+            <!-- Ô: Số lượng có mặt -->
+            <div class="card present">
+                <span class="card-label">Có mặt</span>
+                <span class="card-value">{{ present }}</span>
+            </div>
+
+            <!-- Ô: Số lượng vắng -->
+            <div class="card absent">
+                <span class="card-label">Vắng</span>
+                <span class="card-value">{{ absent }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    © 2026 Hệ thống quản lý điểm danh QR chuyên nghiệp
+</div>
+
+
+{% endblock %}

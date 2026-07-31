@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/add-student.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<h2>Thêm sinh viên</h2>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <div class="form-group">
+
+        <label>Mã sinh viên</label>
+
+        <input
+                type="text"
+                name="student_id"
+                required>
+
+    </div>
+
+    <div class="form-group">
+
+        <label>Họ tên</label>
+
+        <input
+                type="text"
+                name="name"
+                required>
+
+    </div>
+
+    <div class="form-group">
+
+        <label>Mã lớp</label>
+
+        <select name="class_code">
+
+            {% for c in classes %}
+
+            <option value="{{ c.class_code }}">
+
+                {{ c.class_code }}
+                -
+                {{ c.subject }}
+                -
+                Nhóm {{ c.group }}
+                -
+                Thứ {{ c.weekday }}
+                -
+                Ca {{ c.shift }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+
+    <button type="submit">
+        Thêm sinh viên
+    </button>
+    {% if message %}
+    <p class="error-message">
+        {{ message }}
+    </p>
+    {% endif %}
+
+</form>
+
+{% endblock %}
