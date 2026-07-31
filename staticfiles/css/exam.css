@@ -1,0 +1,126 @@
+/* Toàn bộ trang */
+body {
+    width: 1200px;
+    margin: 0 auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+/* ===== Khung tiêu đề bài tập (Dạng hộp trắng đồng bộ) ===== */
+h2 {
+    text-align: center;
+    background-color: #ffffff;
+    color: #212529;
+    margin: 25px 0 15px 0;
+    padding: 35px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* Khối hiển thị thông tin thời gian phụ bên dưới tiêu đề */
+.exam-info {
+    text-align: center;
+    font-size: 15px;
+    color: #6c757d;
+    margin-bottom: 30px;
+    font-weight: 500;
+}
+
+/* ===== Khối câu hỏi (Question Cards) ===== */
+.question-card {
+    background-color: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 25px 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+}
+
+.question-number {
+    font-size: 16px;
+    font-weight: 700;
+    color: #007bff;
+    margin: 0 0 10px 0;
+}
+
+.question-text {
+    font-size: 16px;
+    color: #212529;
+    font-weight: 500;
+    line-height: 1.5;
+    margin: 0 0 20px 0;
+}
+
+/* ===== Khu vực đáp án trắc nghiệm ===== */
+.options-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* Khoảng cách rộng rãi giữa các đáp án */
+}
+
+/* Biến thẻ label thành một hàng ngang dễ click */
+.option-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+/* Hiệu ứng khi rà chuột qua đáp án */
+.option-label:hover {
+    background-color: #f8f9fa;
+    border-color: #b0b5b9;
+}
+
+/* Tùy biến nhẹ input radio */
+.option-label input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* ===== Nút nộp bài tinh giản ===== */
+.form-actions {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+.btn-submit {
+    border: 1px solid #212529;
+    background-color: #212529;
+    color: #fff;
+    padding: 12px 40px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-submit:hover {
+    background-color: #fff;
+    color: #212529;
+    border-color: #212529;
+}
+
+/* Chân trang */
+.footer {
+    margin-top: 60px;
+    padding: 20px 0;
+    text-align: center;
+    color: #adb5bd;
+    font-size: 13px;
+    border-top: 1px solid #e9ecef;
+}

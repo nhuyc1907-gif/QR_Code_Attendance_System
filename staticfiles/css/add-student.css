@@ -1,0 +1,65 @@
+h2 {
+
+    margin-bottom: 30px;
+
+}
+
+form {
+
+    width: 500px;
+
+}
+
+.form-group {
+
+    margin-bottom: 20px;
+
+}
+
+label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-weight: bold;
+
+}
+
+input {
+
+    width: 100%;
+
+    padding: 10px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 5px;
+
+}
+
+button {
+
+    padding: 10px 20px;
+
+    background: #007bff;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+
+}
+
+.error-message {
+
+    color: red;
+
+    font-weight: bold;
+
+    margin-bottom: 20px;
+
+}

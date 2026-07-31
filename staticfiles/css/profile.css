@@ -1,0 +1,180 @@
+/* Toàn bộ trang */
+body {
+    width: 1200px;
+    margin: 0 auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+/* ===== Thanh điều hướng (Breadcrumbs) ===== */
+.navigation-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 25px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.back-home-link {
+    color: #6c757d;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.back-home-link:hover {
+    color: #007bff;
+    text-decoration: underline;
+}
+
+.divider, .current-page {
+    color: #adb5bd;
+}
+
+/* ===== Hộp tiêu đề & Thông tin cá nhân ===== */
+.header-box {
+    background-color: #ffffff;
+    margin-bottom: 30px;
+    padding: 25px 30px;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+}
+
+.profile-header-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Avatar dạng tròn cỡ vừa */
+.avatar-large {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #f1f3f5;
+    color: #495057;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 24px;
+    border: 1px solid #dee2e6;
+    text-transform: uppercase;
+    user-select: none;
+}
+
+.profile-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+h2.page-title {
+    margin: 0 !important;
+    padding: 0 !important;
+    background-color: transparent !important;
+    color: #212529 !important;
+    text-align: left !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px;
+}
+
+.student-id-badge {
+    font-size: 13px;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+/* ===== Tiêu đề phần lịch sử ===== */
+.section-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ===== Bảng tối giản (Minimal Table) ===== */
+.table-wrapper {
+    background-color: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+    overflow: hidden;
+}
+
+.minimal-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+.minimal-table th {
+    background-color: #f8f9fa;
+    color: #495057;
+    font-weight: 600;
+    padding: 15px 20px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.minimal-table td {
+    padding: 15px 20px;
+    border-bottom: 1px solid #e9ecef;
+    color: #495057;
+}
+
+.minimal-table tr:last-child td {
+    border-bottom: none;
+}
+
+.font-semibold {
+    font-weight: 600;
+    color: #212529;
+}
+
+.score-text {
+    font-weight: 700;
+    color: #212529;
+}
+
+.text-right {
+    text-align: right;
+}
+
+/* Nút liên kết xem chi tiết dạng text tối giản */
+.btn-detail-link {
+    font-size: 13px;
+    color: #6c757d;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.btn-detail-link:hover {
+    color: #007bff;
+    text-decoration: underline;
+}
+
+/* Hàng trống khi chưa làm bài */
+.empty-row {
+    text-align: center;
+    color: #6c757d;
+    font-style: italic;
+    padding: 40px 0 !important;
+}
+
+/* Chân trang */
+.footer {
+    margin-top: 60px;
+    padding: 20px 0;
+    text-align: center;
+    color: #adb5bd;
+    font-size: 13px;
+    border-top: 1px solid #e9ecef;
+}

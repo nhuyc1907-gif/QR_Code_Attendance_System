@@ -11,8 +11,12 @@ from django.conf import settings
 from django.views.decorators.csrf import csrf_exempt
 
 # Kết nối MongoDB
-client = MongoClient("mongodb://localhost:27017")
+# client = MongoClient("mongodb://localhost:27017")
+import os
 
+client = MongoClient(
+    os.environ["MONGO_URI"]
+)
 # Chọn Database
 db = client["StudentDB"].with_options(
     codec_options=CodecOptions(tz_aware=True, tzinfo=dt_timezone.utc)
